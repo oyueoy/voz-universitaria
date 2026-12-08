@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="card center"><div class="check">✓</div><h1>Reporte recibido</h1>
+<p>El reporte de demostración se guardó en la base de datos local.</p><p><strong>Guarda este folio:</strong></p><div class="folio">{{ folio }}</div>
+<p class="small">El folio se muestra una sola vez. Consérvalo en un lugar seguro; cualquier persona que lo conozca podría consultar el reporte y enviar mensajes en este prototipo.</p>
+<a class="button" href="{{ url_for('seguimiento', folio=folio) }}">Consultar seguimiento</a></div>{% endblock %}

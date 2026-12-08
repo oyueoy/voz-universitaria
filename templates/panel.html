@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="admin-top"><div><p class="eyebrow">Panel administrativo de demostración</p><h1>{{ seccion }}</h1></div>
+<nav><a href="{{ url_for('panel') }}">Activos</a> · <a href="{{ url_for('archivo') }}">Archivados</a> · <a href="{{ url_for('logout') }}">Salir</a></nav></div>
+<div class="notice warning">Los reportes son entradas no verificadas. No constituyen evidencia concluyente ni deben generar sanciones automáticas. Atiende los casos conforme a los protocolos institucionales que se aprueben.</div>
+{% if quejas %}<p class="small">Selecciona un reporte para revisar su contenido, actualizar su estado y responder mediante el folio.</p><div class="grid">{% for q in quejas %}
+<a class="tile" href="{{ url_for('detalle', queja_id=q['id']) }}"><span class="pill">{{ q['tipo'] }} · {{ q['estado'] }}</span><h2 class="tile-title">{{ q['titulo'] }}</h2><span class="small">{{ q['categoria'] }} · {{ q['fecha'] }}</span></a>{% endfor %}</div>
+{% else %}<div class="card center"><p>No hay reportes en esta sección.</p></div>{% endif %}{% endblock %}

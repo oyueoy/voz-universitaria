@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">Un espacio para ser escuchado</p><h1>Quejas y reportes universitarios</h1>
+<p>Presenta una queja o reporta una situación de riesgo. Describe los hechos de manera clara y respetuosa.</p></section>
+<div class="notice warning"><strong>Importante:</strong> esta plataforma es un prototipo académico y no es un canal oficial ni un servicio de emergencias. Si existe peligro inmediato, comunícate de inmediato con los servicios de emergencia o con las autoridades universitarias correspondientes. No esperes una respuesta mediante el folio. No ingreses datos reales ni situaciones sensibles en esta demostración.</div>
+<form method="post" class="card">
+<h2 class="section-title">Verificación de estudiante</h2><p class="small">El ID y la contraseña solo se utilizan para comprobar la cuenta de demostración. No se guardan junto al reporte ni se muestran al administrador.</p>
+<label for="id_estudiante">ID de estudiante (solo demostración)</label><input id="id_estudiante" name="id_estudiante" maxlength="50" required autocomplete="off">
+<label for="contrasena">Contraseña</label><input id="contrasena" name="contrasena" type="password" maxlength="200" required autocomplete="off">
+<hr class="sep"><h2 class="section-title">Información del reporte</h2>
+<label for="tipo">Tipo de reporte</label><select id="tipo" name="tipo" required><option value="">Selecciona una opción</option>{% for t in tipos %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select>
+<label for="titulo">Título</label><input id="titulo" name="titulo" minlength="3" maxlength="100" required placeholder="Ej. Situación en un espacio universitario">
+<label for="categoria">Categoría</label><select id="categoria" name="categoria" required><option value="">Selecciona una categoría</option>{% for c in categorias %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+<label for="contenido">Descripción</label><textarea id="contenido" name="contenido" rows="8" maxlength="5000" required placeholder="Describe la situación sin incluir nombres ni datos personales en esta prueba..."></textarea>
+<p class="small">Máximo 5,000 caracteres. Evita incluir datos personales innecesarios.</p><button type="submit">Enviar reporte de prueba</button></form>
+<section class="card"><h2>Consultar un reporte</h2><p class="small">Si ya tienes un folio, puedes consultar su estado y comunicarte mediante él.</p><form action="{{ url_for('seguimiento') }}" method="get"><label for="folio">Folio de seguimiento</label><input id="folio" name="folio" required placeholder="VU-..."><button type="submit">Consultar folio</button></form></section>
+<p class="small center"><a href="{{ url_for('login') }}">Acceso administrativo (demo)</a></p>{% endblock %}

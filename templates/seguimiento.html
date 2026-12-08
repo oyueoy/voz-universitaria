@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">Seguimiento confidencial por folio</p><h1>Consultar reporte</h1><p>Ingresa el folio que recibiste al enviar tu reporte.</p></section>
+<form method="get" class="card"><label for="folio">Folio</label><input id="folio" name="folio" value="{{ folio }}" required><button type="submit">Buscar</button></form>
+{% if folio and not reporte %}<div class="notice warning">No se encontró un reporte con ese folio.</div>{% endif %}
+{% if reporte %}<section class="card"><div class="complaint-head"><span class="pill">{{ reporte['tipo'] }}</span><span class="small">{{ reporte['fecha'] }}</span></div>
+<h2>{{ reporte['titulo'] }}</h2><p class="small">Categoría: {{ reporte['categoria'] }} · Estado: <strong>{{ reporte['estado'] }}</strong></p>
+<p>{{ reporte['contenido'] }}</p><p class="small">Última actualización: {{ reporte['actualizado'] or reporte['fecha'] }}</p></section>
+<section class="card"><h2>Mensajes</h2><p class="small">Puedes comunicarte con el personal autorizado mediante este canal. Evita enviar datos personales innecesarios.</p>
+<div class="messages">{% for m in mensajes %}<div class="message"><strong>{{ 'Defensoría / administración' if m['autor']=='admin' else 'Tú' }}</strong><span class="small">{{ m['fecha'] }}</span><p>{{ m['contenido'] }}</p></div>{% endfor %}</div>
+<form method="post"><input type="hidden" name="folio" value="{{ folio }}"><label for="mensaje">Escribe un mensaje</label><textarea id="mensaje" name="mensaje" rows="4" maxlength="3000" required></textarea><button type="submit">Enviar mensaje</button></form></section>{% endif %}
+<p><a href="{{ url_for('inicio') }}">← Volver al inicio</a></p>{% endblock %}
